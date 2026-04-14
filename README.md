@@ -1,58 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gastos Monitor - Filament Mobile App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Una aplicación móvil para el seguimiento y gestión personal de gastos, construida con Laravel, Filament PHP y NativePHP.
 
-## About Laravel
+## 🚀 Características Principales
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Esta aplicación está diseñada con un enfoque prioritario en la experiencia móvil (Mobile First), ofreciendo una interfaz limpia y rápida para registrar los gastos del día a día.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Dashboard Interactivo:** Resumen en tiempo real de los gastos de hoy y del mes, con gráficos y comparativas mensuales.
+- **Registro Rápido de Gastos:** Un botón de acceso rápido en el dashboard para registrar gastos al instante sin navegar por menús.
+- **Gestión de Categorías:** Crea y administra categorías de gastos con íconos personalizados para una rápida identificación visual (utilizando `guava/filament-icon-picker`).
+- **Historial Detallado:** Listado completo y filtrable de todos los gastos registrados.
+- **Navegación Móvil:** Interfaz adaptada para dispositivos móviles con una barra de navegación inferior (`MobileBottomNav`) y ajustes específicos para áreas seguras (safe areas).
+- **Soporte Nativo:** Construido para ser compilado y ejecutado como una aplicación móvil nativa a través de NativePHP.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Tecnologías Utilizadas
 
-## Learning Laravel
+- **[Laravel 13+](https://laravel.com/):** El framework de PHP backend sólido y escalable.
+- **[Filament PHP 5+](https://filamentphp.com/):** Para la creación rápida de paneles de administración y formularios potentes.
+- **[NativePHP 3+](https://nativephp.com/):** Para empaquetar y construir la aplicación como un ejecutable móvil (Android/iOS).
+- **Tailwind CSS:** Para el diseño personalizado y adaptaciones responsivas.
+- **SQLite:** Base de datos ligera y portátil por defecto.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📦 Plugins y Dependencias Clave
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `nativephp/mobile`: Paquete principal para la integración móvil.
+- `hammadzafar05/mobile-bottom-nav`: Implementación de la barra de navegación inferior en Filament.
+- `guava/filament-icon-picker`: Selector visual de íconos para las categorías.
+- `endroid/qr-code`: Soporte para generación de códigos QR.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## ⚙️ Requisitos del Sistema
 
-## Agentic Development
+Para el entorno de desarrollo y compilación móvil, asegúrate de tener:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- PHP 8.3 o superior.
+- Composer.
+- Node.js y NPM.
+- [Android Studio](https://developer.android.com/studio) y Android SDK (para compilación de Android a través de NativePHP). Asegúrate de tener las variables de entorno ADB y GRADLE_HOME configuradas correctamente.
 
-```bash
-composer require laravel/boost --dev
 
-php artisan boost:install
-```
+## 📱 Desarrollo Móvil con NativePHP
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Para iniciar el servidor de desarrollo local y previsualizar la app:
+  ```bash
+  php artisan native:serve
+  ```
+- Para construir la versión de Android (APK):
+  ```bash
+  php artisan native:build android
+  ```
+  *(Nota: Requiere configuración previa del SDK de Android y NativePHP según lo definido en `config/nativephp.php`).*
 
-## Contributing
+## 🎨 Ajustes UI/UX (Móvil)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+El archivo de configuración principal de la interfaz visual (`AdminPanelProvider.php`) cuenta con diversas inyecciones de CSS orientadas a optimizar la experiencia en pantallas reducidas:
+- Eliminación del Topbar nativo de Filament en móviles.
+- Inyección de padding superior para respetar el área de notificaciones (`env(safe-area-inset-top)`).
+- Aumento en la zona táctil (touch target) de los elementos del menú lateral y general.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

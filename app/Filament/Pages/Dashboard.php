@@ -2,7 +2,7 @@
 
 namespace App\Filament\Pages;
 
-use App\Models\Gasto;
+use App\Models\Expense;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms;
@@ -10,10 +10,12 @@ use Filament\Pages\Dashboard as BaseDashboard;
 
 class Dashboard extends BaseDashboard
 {
+    protected static ?string $title = 'Dashboard';
     protected function getHeaderActions(): array
     {
         return [
             Action::make('nuevoGasto')
+                ->model(Expense::class)
                 ->label('Gasto Rápido')
                 ->icon('heroicon-m-bolt')
                 ->color('success')
@@ -27,14 +29,13 @@ class Dashboard extends BaseDashboard
                         ->label('Categoría')
                         ->relationship('category', 'name')
                         ->searchable()
-                        ->preload()
-                        ->required(),
+                        ->preload(),
                     Forms\Components\DatePicker::make('entry_date')
                         ->label('Fecha')
                         ->default(now())
                         ->required(),
                 ])
-                ->action(fn(array $data) => Gasto::create($data))
+                ->action(fn(array $data) => Expense::create($data))
                 ->successNotificationTitle('¡Gasto registrado!')
         ];
     }

@@ -10,14 +10,15 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('gastos', function (Blueprint $table) {
+        Schema::create('expenses', function (Blueprint $table) {
             $table->id();
-            $table->string('description'); // Concepto del gasto
+            $table->string('description')->nullable(); // Concepto del expense
             $table->decimal('amount', 12, 2); // Hasta 999,999,999.99
-            $table->date('entry_date'); // Fecha del gasto (por defecto hoy)
+            $table->date('entry_date'); // Fecha del expense (por defecto hoy)
             $table->foreignId('category_id')
-                ->constrained()
-                ->cascadeOnDelete();
+                ->nullable()
+                ->constrained('categories')
+                ->nullOnDelete();
             $table->text('notes')->nullable(); // Detalles extra
             $table->timestamps();
         });
@@ -28,6 +29,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('gastos');
+        Schema::dropIfExists('expenses');
     }
 };

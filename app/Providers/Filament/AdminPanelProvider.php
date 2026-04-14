@@ -62,7 +62,7 @@ class AdminPanelProvider extends PanelProvider
                             ->url('/'),
                         MobileBottomNavItem::make('Subir Factura')
                             ->icon(Heroicon::Camera)
-                            ->url('/inbox'),
+                            ->url('/camera'),
                     ])
                     ->moreButtonLabel('Mas')
             ])

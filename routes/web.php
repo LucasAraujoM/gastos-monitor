@@ -12,3 +12,7 @@ Route::put('/', function () {
 Route::delete('/', function () {
 
 });
+
+Route::get('/camera', function () {
+    return "Funcion no disponible.";
+});
